@@ -31,3 +31,13 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px}
 .where .msg{max-width:420px;margin:0}
 a{color:var(--cobalt)}
 footer{color:var(--mute);font-size:14px;margin-top:40px}
+
+.invite label{display:block;font-weight:600;font-size:15px;margin:12px 0 0}
+.invite input[type=text],.invite input[type=tel]{display:block;width:100%;font:16px Inter,system-ui,sans-serif;padding:11px 12px;margin-top:6px;border:2px solid var(--ink);border-radius:0;background:#fff}
+.invite .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 14px}
+.invite .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;line-height:1.5;margin:16px 0 8px}
+.invite .check input{width:22px;height:22px;flex:none;margin-top:1px}
+.invite button{display:block;width:100%;min-height:48px;margin-top:16px;background:var(--cobalt);color:#fff;border:2px solid var(--ink);font:700 18px Inter,system-ui,sans-serif;cursor:pointer}
+.invite button:focus-visible,.invite input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.invite .done{font-weight:600;color:var(--cobalt);margin:12px 0 0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}

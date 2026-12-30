@@ -12,15 +12,30 @@
 <header><div>
 <div class="brand">SWALLY</div>
 <h1>Sign up for Swally texts</h1>
-<p>Swally is a weekend golf tee time service. Tell Swally when you're free each week, and it matches you into a foursome, books the tee time with the golf course, and texts you the details. Swally is in an invite-only beta. Nobody gets a Swally text without signing up first. Here are the two ways to sign up, with the exact messages.</p>
+<p>Swally is a weekend golf tee time service. Tell Swally when you're free each week, and it matches you into a foursome, books the tee time with the golf course, and texts you the details. Swally is in an invite-only beta. Nobody gets a Swally text without signing up first. You can request an invite with the form below, or sign up by text. The exact messages for each are shown on this page.</p>
 </div></header>
 <main>
 
+<form class="cta invite" id="invite" action="https://formspree.io/f/mvkryojo" method="POST">
+<h2 style="margin-top:0">Request an invite</h2>
+<p>Swally is invite-only. Request an invite, and Swally will text you once you're added.</p>
+<input type="hidden" name="_subject" value="Swally invite request">
+<input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="row">
+<label>First name<input id="first" name="first_name" type="text" autocomplete="given-name" required></label>
+<label>Last name<input id="last" name="last_name" type="text" autocomplete="family-name" required></label>
+</div>
+<label>Mobile phone number<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 555-5555" required></label>
+<label class="check"><input id="consent" name="sms_consent" type="checkbox" value="yes" required> <span>I agree to receive automated text messages from Swally about my tee times at the number provided: a weekly availability check, booking confirmations and game updates. Msg frequency varies. Msg &amp; data rates may apply. Reply HELP for help, STOP to opt out. Consent is not a condition of purchase.</span></label>
+<small>Terms: <a href="terms.html">mginsburg91.github.io/swally/terms</a> · Privacy: <a href="privacy.html">mginsburg91.github.io/swally/privacy</a></small>
+<button type="submit">Request an invite</button>
+<p class="done" id="done" role="status" hidden>Thanks! Your request is in. Swally will text you once you're added.</p>
+</form>
+
 <div class="cta">
-<h2 style="margin-top:0">Text JOIN to (470) 256-5008</h2>
-<p>Sign-up is by text message only. Swally has no web sign-up form: you sign up by texting the keyword from your own phone.</p>
+<h2 style="margin-top:0">Or text JOIN to (470) 256-5008</h2>
 <p class="big">Text <b>JOIN</b> to <b>+1 (470) 256-5008</b> to get Swally tee time texts.</p>
-<small>By texting JOIN, you agree to get automated text messages from Swally about your tee times: a weekly availability check, booking confirmations and game updates. Msg frequency varies. Msg &amp; data rates may apply. Reply HELP for help. Reply STOP to cancel. Consent isn't a condition of purchase. Terms: <a href="terms.html">mginsburg91.github.io/swally/terms.html</a> · Privacy: <a href="privacy.html">mginsburg91.github.io/swally/privacy.html</a></small>
+<small>By texting JOIN, you agree to get automated text messages from Swally about your tee times: a weekly availability check, booking confirmations and game updates. Msg frequency varies. Msg &amp; data rates may apply. Reply HELP for help. Reply STOP to cancel. Consent isn't a condition of purchase. Terms: <a href="terms.html">mginsburg91.github.io/swally/terms</a> · Privacy: <a href="privacy.html">mginsburg91.github.io/swally/privacy</a></small>
 </div>
 
 <div class="paths">
@@ -81,5 +96,20 @@
 </div>
 <footer>Swally is operated by its founder as a sole proprietorship.</footer>
 </main>
+<script>
+{
+const f=document.getElementById('invite'),d=document.getElementById('done');
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const b=f.querySelector('button');b.disabled=true;b.textContent='Sending…';
+  try{
+    const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+    if(!r.ok)throw 0;
+    f.reset();d.hidden=false;d.textContent='Thanks! Your request is in. Swally will text you once you\'re added.';
+  }catch(_){d.hidden=false;d.textContent="That didn't go through. Please try again.";}
+  b.disabled=false;b.textContent='Request an invite';
+});
+}
+</script>
 </body>
 </html>
